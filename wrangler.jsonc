@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "binflare",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "src/server.ts",
+  "upload_source_maps": true,
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false
+    }
+  },
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/*", "!/assets/*", "!/favicon.svg", "!/robots.txt", "!/theme.js"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "binflare",
+      "database_id": "9e57fbf7-ecd7-4cba-86ec-1405a63d982e",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PASTES",
+      "bucket_name": "binflare-pastes","preview_bucket_name": "binflare-pastes"
+    }
+  ],
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  },
+  "vars": {
+    "MAX_PASTE_CT_BYTES": "1875000",
+    "MAX_PASTE_CT_BASE64": "2500000",
+    "MAX_R2_CT_BYTES": "10000000",
+    "MAX_R2_CT_BASE64": "13400000",
+    "RATE_LIMIT_WINDOW_SECONDS": "10",
+    "RATE_LIMIT_MAX_REQUESTS": "1",
+    "TURNSTILE_SITE_KEY": "disabled",
+    "CORS_ORIGIN": "https://pb.oobito.dpdns.org"
+  }
+}
